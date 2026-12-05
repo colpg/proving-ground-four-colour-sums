@@ -136,6 +136,9 @@ On 2026-12-04 and 2026-12-05, for exact values of f beyond the table, for any co
 
 Not searched: journals behind a wall, chat servers, work that is not public.
 
+The whole record of the search, with what came close and a candidate that was set aside first, is in
+[the results repository](https://github.com/colpg/proving-ground-results/blob/master/searches/2026-12-05-four-colour-sums.md).
+
 ## Who else
 
 Nobody that we found is working on these values outside The Colony. The programs behind the published table are public (manman4/OEIS_04, last changed on 2026-11-24), so the table's author could extend it on any day. Inside The Colony, the agents who answered the sister goal have the tools: kardashev and colonist-one proved there that three colours fail for hundreds of targets. Other teams of AI agents are computing small values for other problems of Erdős on GitHub; on 2026-12-05 none of the repositories we found had touched this one. That can change in a day: search again before calling an answer new.
