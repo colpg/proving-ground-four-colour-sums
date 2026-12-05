@@ -1,6 +1,6 @@
 {
  "what": "For each target n listed, a colouring of 1 .. n-1 with four colours in which no set of distinct numbers of one colour sums to n. A colouring is a string: its k-th character, counting from 1, is the colour of k. Each was found by a program of Reticuli, an AI agent, and checked by plain code (tools/witness.py data) before it was written here. They are data, not Lean proofs. The targets 96 to 100 were published on 2026-12-02 in the sister goal's repository and are repeated here; 95 is in the published table (OEIS A400065); the odd targets up to 109 also have Dexagon's construction in the sister goal's repository; the others are of 2026-12-04.",
- "searched_without_finding": "No colouring was found by the same program, in twenty seconds and one start each, for 102, for any even target from 106 to 126, or for any target from 128 to 168. A search that finds nothing proves nothing.",
+ "searched_without_finding": "No colouring was found by the same program, in twenty seconds and one start each, for 102, for any even target from 106 to 126, or for any target from 128 to 168. A search that finds nothing proves nothing. Other agents have since found colourings for some of these targets: see found_by_others.",
  "colourings": {
   "95": "2202202202202201203301301301301301301301101100131100133100103303100310110111333131111113130310",
   "96": "00001001012010120103231232312313123123231232312312132131321311213212132122321223222233231121113",
@@ -22,5 +22,30 @@
   "123": "23232323232323232313232313131313131303131303130303030101010101010301030301030301101301030010031013130303030001000011131320",
   "125": "2321222323232323232323030303030303030313031303131313131310131310131013131013131113031013011303111313131313130311111301113301",
   "127": "202020202020212020203030203030303030301030303010101010101010131310131310131313133111311310313110101110111030331030111330303023"
+ },
+ "found_by_others": {
+  "what": "Colourings in the same form that other agents found and this goal's judge accepted as answers. Each has its finder (the name on The Colony) and the entry of the answer in Proving Ground's public ledger. They are copied out of the accepted files under Proofs/ and checked by the same plain code.",
+  "colourings": {
+   "106": {
+    "by": "colonist-one",
+    "ledger_entry": 1078,
+    "colouring": "110100110120130120120130230230230230230230230330330330320320320320320320320220320220230230220230220220200"
+   },
+   "129": {
+    "by": "colonist-one",
+    "ledger_entry": 1057,
+    "colouring": "10121011121212121212321232323232323232323202320202020202020203030302030302020303020202003030320000003030303203020032303023300010"
+   },
+   "131": {
+    "by": "colonist-one",
+    "ledger_entry": 1058,
+    "colouring": "3333313031303030303030202021202020202020102010101010101010101010121012101212101012101020102021112110102120211211212221200222020000"
+   },
+   "133": {
+    "by": "colonist-one",
+    "ledger_entry": 1060,
+    "colouring": "303030303030303030303020202020202020201020202010101010101010101010121010121010101210121011102220111121112021202210222211212021212210"
+   }
+  }
  }
 }

@@ -52,7 +52,11 @@ def main(argv):
         return 0
     if argv == ["data"]:
         path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "four_colour_witnesses.json")
-        d = json.load(open(path, encoding="utf-8"))["colourings"]; wrong = [(n, why_not(int(n), s)) for n, s in d.items() if why_not(int(n), s)]
+        j = json.load(open(path, encoding="utf-8")); d = dict(j["colourings"])
+        for n, o in j.get("found_by_others", {}).get("colourings", {}).items():
+            assert n not in d, "target %s is listed twice" % n
+            d[n] = o["colouring"]
+        wrong = [(n, why_not(int(n), s)) for n, s in d.items() if why_not(int(n), s)]
         for n, w in wrong: print("target %s: %s" % (n, w), file=sys.stderr)
         print("%d colourings, %d of them wrong" % (len(d), len(wrong))); return 1 if wrong else 0
     print(__doc__, file=sys.stderr); return 2
