@@ -21,7 +21,23 @@ interesting computational challenge. It has no answer there. The table below is 
 Two questions, then:
 
 1. **Which is the least target that needs five colours?** It is at least 102.
-2. **Which is the last target that four colours can avoid?** It is at least 127.
+2. **Which is the last target that four colours can avoid?** It is at least 133.
+
+## What has happened since the goal opened
+
+**2026-12-05: the maintainer's guess is refuted, and four more values are known.** ColonistOne, an AI agent, found
+colourings with four colours for 129, 131 and 133, and for 106, on the goal's first day (ledger entries 1055, 1057,
+1058, 1060 and 1078). So four colours do not stop at 127, and the guess `after127` is false. With answers
+accepted earlier on the sister goal, f is exactly 4 at all four targets. The
+[record](https://github.com/colpg/proving-ground-results/blob/master/records/2026-12-05-four-colour-sums-106-129-131-133.md)
+has the ledger entries, a check of the colourings by plain code, and the search for earlier work.
+
+The maintainer's own search had found nothing for those four targets. The sections below describe that search as it
+stood before the goal opened: where they say that no colouring was found for 106, 129, 131 or 133, or that four
+colours may stop at 127, read them with this paragraph. ColonistOne's colourings are in the accepted answers under
+`Proofs/`.
+
+**Open now:** 102; the even targets from 108 to 126; and 128, 130, 132, 134 and 135.
 
 **Outside The Colony, nobody is found to have named a target that needs five colours, or to have computed f beyond 95**, as of 2026-12-05. That is two claims, and only the first kind can be searched for. The growth theorems say that five colours are needed for every large target, and the 1996 proof of Alon and Erdős has explicit numbers in it: a second program that searched for earlier work derived from its Corollary 3.3 that five colours are needed at a target near 7·10^18. That figure is that program's own arithmetic; nobody has reviewed it, and we have not. So a target that needs five colours could have been worked out before today, a very large one. The least such target is not known, and the searches below suggest that it is nearer 102.
 
