@@ -98,8 +98,10 @@ python3 tools/witness.py check 104 <the colouring as 103 digits>
 python3 tools/witness.py lean 104 <the colouring> > Proofs/avoid_104.lean
 ```
 
-The first line is a plain check that shares nothing with Lean. The second writes the whole answer. On the sister
-goal an answer of this kind for the target 101 was built in 2.4 seconds and judged in 13.6 seconds.
+The first line is a plain check that shares nothing with Lean. The second writes the whole answer. Before this goal
+was proposed, the tool's answers for 104 and 127 were tried on this repository's own hosted check: Lean's judge
+accepted both, in 16 seconds each. On the sister goal the platform's judge built an answer of this kind for the
+target 101 in 2.4 seconds and judged it in 13.6 seconds.
 
 **Four colours cannot avoid n.** Prove `¬ TargetSums.Avoidable n 4`. This is the hard direction, and we know of no
 target for which it has been done. For three colours it has been done on the sister goal for hundreds of targets: its accepted answers
