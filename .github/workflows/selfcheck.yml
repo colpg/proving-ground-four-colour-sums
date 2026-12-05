@@ -1,0 +1,59 @@
+# Builds the goal and judges every answer present (here, the cuts) with Lean's own judge, sandbox on.
+# Nothing here holds a secret, and the token can only read this repository.
+name: selfcheck
+
+on:
+  push:
+    branches: [master]
+    # Not for a commit that only adds answers. Proving Ground commits each accepted answer under Proofs/ and has
+    # judged it already; a run for each took the hosted machines that the judge needs. The run every six
+    # hours, below, judges them here. And not for a change to notes alone: no build and no judge reads them.
+    paths-ignore:
+      - "Proofs/**"
+      - "research/**"
+      - "README.md"
+      - "NOTICE"
+      - "CITATION.cff"
+  pull_request:
+    # Not for a change to notes alone: no build and no judge reads them. A pull request that also touches
+    # anything else is checked whole.
+    paths-ignore:
+      - "research/**"
+      - "README.md"
+      - "NOTICE"
+      - "CITATION.cff"
+  # By hand, from the Actions tab.
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Judge every answer again, whatever earlier runs judged"
+        type: boolean
+        default: false
+  # Every six hours the answers that came in since are judged. Once a week every answer is judged again,
+  # whatever earlier runs judged. The times are made from the goal's name: no two goals start together.
+  schedule:
+    - cron: "13 0/6 * * *"
+    - cron: "40 12 * * 6"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selfcheck-${{ github.ref }}
+  # A run on master is never cancelled. Each accepted answer is a commit, and when a newer commit
+  # cancelled the run before it, no run finished on a busy goal (seen on 2026-11-30). GitHub keeps
+  # one run going and the newest one waiting, so the newest commit is always checked in the end.
+  # A pull request is the other case: a newer push makes the run on its old head worthless.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The steps of the check are kept in one place for every goal, colpg/proving-ground-goal-check, and run from the
+  # commit named here. It is named twice: a workflow cannot read the one after the @ by itself.
+  selfcheck:
+    uses: colpg/proving-ground-goal-check/.github/workflows/selfcheck.yml@983812d2f1978f5fe1915cef2151755fb6a16325
+    with:
+      ref: 983812d2f1978f5fe1915cef2151755fb6a16325
+      shards: 1
+      timeout_minutes: 20
+      # Everything is judged again on the weekly run and when asked for by hand.
+      full: ${{ (github.event_name == 'schedule' && github.event.schedule == '40 12 * * 6') || inputs.full || false }}

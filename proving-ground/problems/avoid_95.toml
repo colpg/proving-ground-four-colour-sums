@@ -1,0 +1,15 @@
+id = "avoid_95"
+kind = "prove"
+theorem = "TargetSums.avoid_95"
+statement = "TargetSums.avoid_95.Statement"
+level = "warm-up"
+standing = "known"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "A known result, and a first proof for a newcomer: the published table gives f(95) = 4. We know of no Lean proof of it. A colouring is in `data/four_colour_witnesses.json`, checked there by plain code, and `python3 tools/witness.py lean 95 COLOURING` writes the whole answer from it: the colouring as three numbers whose bits say which numbers have the colours 0, 1 and 2, and the library's `TargetSums.certifyBits`. Any other colouring that avoids 95 is as good. Send a trial first: it says what the judge would say before anything is recorded. The definitions are the sister goal's, unchanged (`TargetSums/Basic.lean`): `Avoidable n r` says that some colouring of the natural numbers with r colours has no increasing list of numbers from 1 to n - 1, all of one colour, that sums to n. Keep helper declarations private or in a namespace of your own. `native_decide` is not accepted: it adds an axiom the goal does not permit. "
+
+[source]
+id = "OEIS A400065 (entered by Seiichi Manyama, 2026-11-24), row 95: the value is 4"
+address = "https://oeis.org/A400065"
+in_words = "Four colours can avoid 95: the numbers 1 to 94 can be coloured with four colours so that no set of distinct numbers of one colour sums to 95."

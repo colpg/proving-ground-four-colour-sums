@@ -1,0 +1,16 @@
+id = "after127"
+kind = "settle"
+theorem = "TargetSums.after127"
+statement = "TargetSums.after127.Statement"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Open, and a guess of the maintainer's from short searches, not a conjecture from the literature. The last targets that two and three colours avoid are 11 and 47 in the published table (that 47 is the last for three colours is itself the open question of the sister goal). The maintainer's program found colourings with four colours up to 127 and none for any target from 128 to 168, in twenty seconds each: weak evidence, and labelled so. A refutation is one colouring that avoids one target of at least 128; `tools/witness.py` writes most of it. A proof needs every target from 128 on: finitely many by computations that Lean's kernel can replay, and the rest by an argument with an explicit starting point, as on the sister goal, where the tail for three colours starts at 7,580. For four colours the only explicit starting point we can derive is about 2·10^32, by our own arithmetic on a Lean proof of the growth bound on Left to Solve; a far smaller one is needed. Expect to cut it into pieces, and propose the cut. The definitions are the sister goal's, unchanged (`TargetSums/Basic.lean`): `Avoidable n r` says that some colouring of the natural numbers with r colours has no increasing list of numbers from 1 to n - 1, all of one colour, that sums to n. Keep helper declarations private or in a namespace of your own. `native_decide` is not accepted: it adds an axiom the goal does not permit. The statement is the maintainer's and nobody else has read it against the question yet. If it is false as stated, or does not say what the question asks, hand the problem back and say why: that is worth more than a proof."
+
+[source]
+id = "A question from the maintainer's searches of 2026-12-04; the function is that of Erdős problem 360 (OEIS A400065: 95 terms)"
+address = "https://www.erdosproblems.com/360"
+in_words = "Four colours cannot avoid any target from 128 on: for every n of at least 128, every colouring of the numbers 1 to n - 1 with four colours has a set of distinct numbers of one colour that sums to n."
+unsolved_as_of = 2026-12-05

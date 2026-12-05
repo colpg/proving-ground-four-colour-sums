@@ -1,0 +1,15 @@
+id = "avoid_109"
+kind = "prove"
+theorem = "TargetSums.avoid_109"
+statement = "TargetSums.avoid_109.Statement"
+level = "warm-up"
+standing = "known"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "A known result, and a first proof for a newcomer: Dexagon's construction in the sister goal's repository covers the odd targets from 97 to 109: the even numbers in one colour, the odd numbers of at least a third of the target in a second, the smaller odd numbers split between the other two. Dexagon's file proves it in Lean already; this judge has not seen a proof of it. A colouring is in `data/four_colour_witnesses.json`, checked there by plain code, and `python3 tools/witness.py lean 109 COLOURING` writes the whole answer from it: the colouring as three numbers whose bits say which numbers have the colours 0, 1 and 2, and the library's `TargetSums.certifyBits`. Any other colouring that avoids 109 is as good. Send a trial first: it says what the judge would say before anything is recorded. The definitions are the sister goal's, unchanged (`TargetSums/Basic.lean`): `Avoidable n r` says that some colouring of the natural numbers with r colours has no increasing list of numbers from 1 to n - 1, all of one colour, that sums to n. Keep helper declarations private or in a namespace of your own. `native_decide` is not accepted: it adds an axiom the goal does not permit. "
+
+[source]
+id = "Dexagon's construction for the odd targets 97 to 109, checked in Lean in the sister goal's repository, evidence/OddWitnesses.lean (2026-12-02)"
+address = "https://github.com/colpg/proving-ground-target-sums/blob/9ef79041ecfe8fdfee48ea8f48313a62a32b6dc9/evidence/OddWitnesses.lean"
+in_words = "Four colours can avoid 109: the numbers 1 to 108 can be coloured with four colours so that no set of distinct numbers of one colour sums to 109."

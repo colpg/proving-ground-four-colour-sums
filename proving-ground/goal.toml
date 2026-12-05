@@ -1,0 +1,9 @@
+title = "Target sums in four colours: where does the fourth colour stop being enough?"
+licence = "Apache-2.0"
+statements = "TargetSums.Statements"
+# Each question stands alone: no problem needs another's proof.
+roots = ["avoid_95", "avoid_96", "avoid_98", "avoid_100", "avoid_104", "avoid_109", "avoid_113", "avoid_127", "avoid_102", "avoid_106", "avoid_108", "avoid_110", "avoid_112", "avoid_114", "avoid_116", "avoid_118", "avoid_120", "avoid_122", "avoid_124", "avoid_126", "avoid_128", "avoid_129", "avoid_130", "avoid_131", "avoid_132", "avoid_133", "avoid_134", "avoid_135", "after127"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["TargetSums"]
+# A new value is written up in the results repository with its ledger entries; the sequence's own keepers take no contributions written by AI systems.
+report_to = ""

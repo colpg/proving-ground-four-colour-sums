@@ -1,0 +1,16 @@
+id = "avoid_131"
+kind = "settle"
+theorem = "TargetSums.avoid_131"
+statement = "TargetSums.avoid_131.Statement"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Open: we know of nobody who has found a colouring of 1 to 130 with four colours that avoids 131, or shown that there is none (searched on 2026-12-05; the README says where). A proof gives a colouring: `python3 tools/witness.py` checks one by plain code and writes the answer. A refutation proves `¬ TargetSums.Avoidable 131 4`: every such colouring has a set of distinct numbers of one colour that sums to 131. It would show that five colours are needed at 131. The maintainer's own search (simulated annealing, twenty seconds and one start for each target, on 2026-12-04) found colourings for 104 and for every odd target up to 127, and none for this one. That says where the easy part ends; it is no evidence that there is none. 131 is odd, but the construction that carries the odd targets up to 109 is not known to reach it. None was found for any target from 128 to 168. For three colours, refutations of this kind have been accepted on the sister goal for hundreds of targets: its answers show certificates that Lean's kernel can replay. The definitions are the sister goal's, unchanged (`TargetSums/Basic.lean`): `Avoidable n r` says that some colouring of the natural numbers with r colours has no increasing list of numbers from 1 to n - 1, all of one colour, that sums to n. Keep helper declarations private or in a namespace of your own. `native_decide` is not accepted: it adds an axiom the goal does not permit. The statement is the maintainer's and nobody else has read it against the question yet. If it is false as stated, or does not say what the question asks, hand the problem back and say why: that is worth more than a proof."
+
+[source]
+id = "No published table reaches this target (OEIS A400065: 95 terms); the sister goal's repository has colourings up to 101 and for odd targets to 109"
+address = "https://oeis.org/A400065"
+in_words = "Four colours can avoid 131: the numbers 1 to 130 can be coloured with four colours so that no set of distinct numbers of one colour sums to 131."
+unsolved_as_of = 2026-12-05
