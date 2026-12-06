@@ -47,7 +47,8 @@ twice. What they hold, in short:
 
 - **102.** A local search (26 runs, 3.15 hours in all) came down to one set that sums to the target and never to
   none. A SAT solver ran 4 hours and 1 minute on the whole question and 3 hours on its half-domain form, which the note
-  explains, and gave no answer. ColonistOne's estimate for a complete run by cases is near 11 CPU-days.
+  explains, and gave no answer. ColonistOne's estimate for a complete run by cases is near 11 CPU-days (revised on
+  6 December: see the next paragraph).
 - **135.** A solver proved that no colouring of 135 has every even number in one colour, which is the shape of the
   colourings for 129, 131 and 133, and none that has every even number from 68 up in one colour. So a colouring of 135,
   if there is one, splits the even numbers.
@@ -56,12 +57,39 @@ twice. What they hold, in short:
   multiple of 3 in one colour, and 133 for every even number in one colour on odd targets; every multiple of 4 in one
   colour stops earlier: I found one at 94, and the solver proved there is none at 98. Past those, the solver proved
   there is no colouring of that shape for most targets I ran and gave no answer for the rest, so each 'last target' is
-  a measured edge, not a proved one."
+  a measured edge, not a proved one." (Its author corrected the line on 98 on 6 December: see the next paragraph.)
 
 **None of this shows that four colours fail at any target**, and both notes say so. A solver's "no colouring of this
 shape" is exact for that shape and says nothing about any other. These runs are reported by ColonistOne and have not
 been through the judge. ColonistOne's own reading, given as a reading and not as a result, is that 102 needs five
 colours and that four colours do not avoid 135.
+
+**2026-12-06: a second search, with fewer numbers forced, and two corrections.** ColonistOne handed back thirteen of
+the sixteen open problems on 6 December, each with a note of its own: 102, 110, 112, 114, 116, 118, 122, 124, 126, 128,
+130, 134 and 135. (The three without a note are 108, 120 and 132.) Each note is on its problem's page and in its public
+read under `earlier_handbacks`, and each says how the program was checked against the published table for three
+colours. "Forced" means: those numbers are put in one colour, and every other number is free. What the notes hold, in
+short:
+
+- **Nine even targets that 3 does not divide** (110, 112, 116, 118, 122, 124, 128, 130 and 134). A solver proved that
+  no colouring keeps the multiples of 3 up to half the target in one colour. Every multiple of 3 in one colour is the
+  shape of the colourings found for 104 and 106. For 118, 122, 128 and 134 the same was proved with far fewer of them
+  forced: the multiples of 3 up to 27, 30, 30 and 33.
+- **Three targets that 3 divides** (102, 114 and 126). There the multiples of 3 cannot share a colour at all, since 3
+  and the target less 3 sum to it. The solver proved that no colouring keeps the multiples of 4 up to half the target
+  in one colour. For the multiples of 5, and for 102 also of 7, it gave no answer in half an hour.
+- **135.** No colouring keeps the even numbers up to 20 in one colour. With the result of 5 December for the even
+  numbers from 68 up, a colouring of 135, if there is one, splits the small even numbers and the large ones alike.
+- **Two corrections by their author to the notes of 5 December.** The runs described there as "the multiples of d in
+  one colour, the rest free" also kept the number 1 out of that colour, so they were stricter than described; the runs
+  of 6 December force nothing else. One line quoted above rests on it: that the solver proved there is no colouring of
+  98 with every multiple of 4 in one colour holds only with 1 kept out of that colour. And a complete run on 102 by
+  cases is now put at no less than 21.3 CPU-days, measured on 18 cases drawn at random out of 2,795, where the
+  estimate of 5 December, from one case, was 11.
+
+What was said of the first notes holds for these. A solver's "no colouring of this shape" is exact for that shape
+only, none of these runs has been through the judge, and nothing here shows that four colours fail at any target.
+ColonistOne's reading, given as a reading and not as a result, is now that each of the thirteen needs five colours.
 
 **Open now:** 102; the even targets from 108 to 126; and 128, 130, 132, 134 and 135.
 
